@@ -1,0 +1,257 @@
+@charset "UTF-8";
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background-color: #fafafa;
+  color: #333;
+  line-height: 1.6;
+  padding: 0 20px;
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+  background-color: #EA1D2C;
+  color: #fff;
+  padding: 22px 0;
+  text-align: center;
+  margin-bottom: 28px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.logo-link {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.3s ease;
+}
+
+.logo-link:hover {
+  opacity: 0.85;
+}
+
+/* ---------------- SEARCH BAR ---------------- */
+.search-bar {
+  max-width: 650px;
+  margin: 0 auto 40px auto;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+}
+
+.search-bar input[type="text"] {
+  flex: 1;
+  padding: 14px 18px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 30px 0 0 30px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-bar input[type="text"]:focus {
+  border-color: #EA1D2C;
+  box-shadow: 0 0 0 3px rgba(234,29,44,0.15);
+}
+
+.search-bar button {
+  padding: 14px 24px;
+  font-size: 1rem;
+  background-color: #EA1D2C;
+  color: #fff;
+  border: none;
+  border-radius: 0 30px 30px 0;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.search-bar button:hover {
+  background-color: #c41624;
+}
+
+/* ---------------- GRID DE RECEITAS ---------------- */
+#receitas-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+  padding: 10px 0 40px;
+}
+
+/* Card */
+.receita-card {
+  background-color: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.receita-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+.receita-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.receita-card:hover img {
+  transform: scale(1.05);
+}
+
+.receita-info {
+  padding: 16px;
+  text-align: center;
+}
+
+.receita-info h2 {
+  font-size: 1.25rem;
+  color: #EA1D2C;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+/* ---------------- DETALHES RECEITA ---------------- */
+.receita-detalhes {
+  max-width: 1200px;
+  margin: 40px auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.image-box {
+  flex: 1 1 400px;
+}
+
+.image-box img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+
+.info {
+  flex: 1 1 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.info h1 {
+  font-size: 2rem;
+  color: #EA1D2C;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+/* Blocos de informações */
+.info p {
+  font-size: 1rem;
+  color: #444;
+  background-color: #fff;
+  padding: 12px 16px;
+  border-left: 4px solid #EA1D2C;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+/* Listas de ingredientes e preparo */
+.info ul,
+.info ol {
+  margin-top: 8px;
+  padding-left: 20px;
+}
+
+.info li {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.info p strong {
+  color: #000;
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* ---------------- BOTÃO VOLTAR ---------------- */
+.back-btn {
+  margin-top: 25px;
+  display: inline-block;
+  padding: 12px 26px;
+  background-color: #EA1D2C;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-align: center;
+  align-self: flex-start;
+}
+
+.back-btn:hover {
+  background-color: #c41624;
+  transform: translateY(-2px);
+}
+
+.back-btn:active {
+  transform: scale(0.95);
+}
+
+/* ---------------- RESPONSIVIDADE ---------------- */
+@media (max-width: 900px) {
+  .receita-detalhes {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .info, .image-box {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .search-bar input[type="text"] {
+    border-radius: 30px;
+    margin-bottom: 12px;
+    width: 100%;
+  }
+
+  .search-bar button {
+    border-radius: 30px;
+    width: 100%;
+  }
+}
